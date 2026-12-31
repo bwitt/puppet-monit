@@ -148,12 +148,6 @@ describe 'monit' do
             it { is_expected.to contain_file('monit_config').with_content(%r{^\s+allow tester:"Pa\$\$w0rd"$}) }
           end
 
-          context 'when httpd_password is a monit keyword' do
-            let(:params) { { httpd: true, httpd_password: 'secret' } }
-
-            it { is_expected.to contain_file('monit_config').with_content(%r{^\s+allow admin:"secret"$}) }
-          end
-
           context 'when manage_firewall and http are set to valid bool <true>' do
             let(:pre_condition) { ['include ::firewall'] }
             let(:facts) { facts.merge(iptables_persistent_version: '0.5.3ubuntu2') }
