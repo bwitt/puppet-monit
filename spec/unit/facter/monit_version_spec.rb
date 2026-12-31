@@ -15,6 +15,16 @@ describe 'Facter::Util::Fact' do
     end
   end
 
+  context 'with monit v6.0.0 installed' do
+    before do
+      allow(Facter::Core::Execution).to receive(:execute).with('monit -V 2>&1').and_return("This is Monit version 6.0.0\nCopyright (C) 2001-2024 Tildeslash Ltd. All Rights Reserved.")
+    end
+
+    it 'returns 6.0.0' do
+      expect(Facter.fact(:monit_version).value).to eq('6.0.0')
+    end
+  end
+
   context 'with monit not installed' do
     before do
       allow(Facter::Core::Execution).to receive(:execute).with('monit -V 2>&1').and_return(nil)
