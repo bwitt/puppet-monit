@@ -106,7 +106,7 @@ describe 'monit' do
             content = <<~END
               set httpd port 2812 and
                  use address localhost
-                 allow 0.0.0.0/0.0.0.0
+                 allow localhost
                  allow admin:monit
             END
             it { is_expected.to contain_file('monit_config').with_content(%r{#{content}}) }

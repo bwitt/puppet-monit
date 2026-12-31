@@ -137,7 +137,7 @@ Default value: `$monit::params::httpd_address`
 
 Data type: `String`
 
-Specifies the allow option of the Monit Dashboard. Default value: '0.0.0.0/0.0.0.0'
+Specifies the allow option of the Monit Dashboard. Default value: 'localhost'
 
 Default value: `$monit::params::httpd_allow`
 

@@ -29,7 +29,7 @@
 #   Specifies the IP address of the Monit Dashboard. Default value: 'locahost'
 #
 # @param httpd_allow
-#   Specifies the allow option of the Monit Dashboard. Default value: '0.0.0.0/0.0.0.0'
+#   Specifies the allow option of the Monit Dashboard. Default value: 'localhost'
 #
 # @param httpd_user
 #   Specifies the user to access the Monit Dashboard. Default value: 'admin'
