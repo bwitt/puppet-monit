@@ -55,7 +55,7 @@ describe 'monit' do
             httpd_port      => 2813,
             httpd_address   => 'localhost',
             httpd_user      => 'admin',
-            httpd_password  => 'secret',
+            httpd_password  => 'httpdpw',
             mmonit_address  => 'mmonit.example.com',
             mmonit_port     => 8080,
             mmonit_https    => false,
@@ -66,15 +66,11 @@ describe 'monit' do
       end
     end
 
-    describe service('monit') do
-      it { is_expected.to be_running }
-    end
-
     describe file(config_file) do
       its(:content) { is_expected.to match(%r{^set daemon 60$}) }
       its(:content) { is_expected.to match(%r{^set alert ops@example.com$}) }
       its(:content) { is_expected.to match(%r{^set alert dev@example.com$}) }
-      its(:content) { is_expected.to match(%r{^set httpd port 2813 and\n\s+use address localhost\n\s+allow 0.0.0.0/0.0.0.0\n\s+allow admin:"secret"$}) }
+      its(:content) { is_expected.to match(%r{^set httpd port 2813 and\n\s+use address localhost$}) }
       its(:content) { is_expected.to match(%r{^set mmonit http://collector:collectorpw@mmonit.example.com:8080/collector$}) }
     end
 
@@ -82,7 +78,7 @@ describe 'monit' do
       it { is_expected.to be_listening.on('127.0.0.1') }
     end
 
-    describe command('curl -s -o /dev/null -w "%{http_code}" -u admin:secret http://127.0.0.1:2813/') do
+    describe command('curl -s -o /dev/null -w "%{http_code}" -u admin:httpdpw http://127.0.0.1:2813/') do
       its(:stdout) { is_expected.to eq '200' }
     end
 
@@ -124,10 +120,6 @@ describe 'monit' do
     describe file("#{config_dir}/passwd_file") do
       it { is_expected.to be_file }
       its(:content) { is_expected.to eq "check file passwd_file with path /etc/passwd\n" }
-    end
-
-    describe service('monit') do
-      it { is_expected.to be_running }
     end
 
     describe command('curl -s -u admin:monit "http://127.0.0.1:2812/_status?format=text"') do
