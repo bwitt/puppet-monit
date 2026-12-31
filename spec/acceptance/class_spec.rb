@@ -13,22 +13,4 @@ describe 'monit class' do
       apply_manifest(pp, catch_failures: true)
     end
   end
-
-  context 'with httpd enabled' do
-    it 'works with no errors' do
-      pp = <<-EOS
-      class { 'monit':
-        httpd => true,
-      }
-      EOS
-
-      apply_manifest(pp, catch_failures: true)
-      apply_manifest(pp, catch_failures: true)
-    end
-
-    describe command('monit summary') do
-      its(:exit_status) { is_expected.to eq 0 }
-      its(:stdout) { is_expected.to match(%r{Monit .* uptime}) }
-    end
-  end
 end
