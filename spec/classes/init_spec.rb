@@ -107,7 +107,7 @@ describe 'monit' do
               set httpd port 2812 and
                  use address localhost
                  allow 0.0.0.0/0.0.0.0
-                 allow admin:monit
+                 allow admin:"monit"
             END
             it { is_expected.to contain_file('monit_config').with_content(%r{#{content}}) }
           end
@@ -128,7 +128,7 @@ describe 'monit' do
               set httpd port 2420 and
                  use address otherhost
                  allow 0.0.0.0/0.0.0.0
-                 allow tester:Passw0rd
+                 allow tester:"Passw0rd"
             END
             it { is_expected.to contain_file('monit_config').with_content(%r{#{content}}) }
           end
@@ -146,6 +146,12 @@ describe 'monit' do
             end
 
             it { is_expected.to contain_file('monit_config').with_content(%r{^\s+allow tester:"Pa\$\$w0rd"$}) }
+          end
+
+          context 'when httpd_password is a monit keyword' do
+            let(:params) { { httpd: true, httpd_password: 'secret' } }
+
+            it { is_expected.to contain_file('monit_config').with_content(%r{^\s+allow admin:"secret"$}) }
           end
 
           context 'when manage_firewall and http are set to valid bool <true>' do
